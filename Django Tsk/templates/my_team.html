@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>My Pokemon Team</h1>
+
+{% for pokemon in team %}
+
+<div class="team-card">
+
+    <h2>{{ pokemon.name }}</h2>
+
+    <img src="{{ pokemon.image }}" alt="{{ pokemon.name }}">
+
+    <p>
+        Type: {{ pokemon.pokemon_type }}
+    </p>
+
+    <a href="{% url 'pokemon_detail' pokemon.name %}">
+        <button type="button">View Details</button>
+    </a>
+
+    <form method="POST" action="{% url 'remove_pokemon' pokemon.id %}">
+        {% csrf_token %}
+        <button type="submit">Remove</button>
+    </form>
+
+</div>
+
+{% empty %}
+
+<p>
+    Your team is empty.
+</p>
+
+{% endfor %}
+{% endblock %}

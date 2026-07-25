@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% if messages %}
+    {% for message in messages %}
+        <p class="message {{ message.tags }}">
+            {{ message }}
+        </p>
+    {% endfor %}
+{% endif %}
+
+<h1>{{ pokemon_name|title }}</h1>
+
+<img src="{{ official_artwork }}" alt="{{ pokemon_name }}">
+
+<p>ID: {{ pokemon_id }}</p>
+
+<p>Height: {{ height }}</p>
+
+<p>Weight: {{ weight }}</p>
+
+<p>Base Experience: {{ base_experience }}</p>
+
+<p><strong>Types:</strong></p>
+
+<ul>
+    {% for type in types %}
+        <li>{{ type|title }}</li>
+    {% endfor %}
+</ul>
+
+<p><strong>Abilities:</strong></p>
+
+<ul>
+    {% for ability in abilities %}
+        <li>{{ ability|title }}</li>
+    {% endfor %}
+</ul>
+
+<p><strong>First 5 Moves:</strong></p>
+
+<ul>
+    {% for move in moves %}
+        <li>{{ move|title }}</li>
+    {% endfor %}
+</ul>
+
+{% if message %}
+    <p class="message">{{ message }}</p>
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">
+        Add To Team
+    </button>
+</form>
+
+{% endblock %}

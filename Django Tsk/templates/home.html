@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<form method="GET">
+    <input
+        type="text"
+        name="type"
+        placeholder="Enter Pokémon type"
+    >
+
+    <button type="submit">
+        Search
+    </button>
+</form>
+
+{% if error %}
+    <p>{{ error }}</p>
+
+{% elif pokemon_list %}
+
+    <h1>{{ pokemon_type }} Type Pokémon</h1>
+
+    <ul>
+        {% for pokemon in pokemon_list %}
+            <li>
+                <a href="/pokemon/{{ pokemon }}">
+                    {{ pokemon|title }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+
+{% endif %}
+
+
+{% endblock %}

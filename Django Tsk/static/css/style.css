@@ -1,0 +1,99 @@
+body{
+    
+    background-color: #b5eff3;
+    background-image: url("../images/oak_lab.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0 0 40px 0;
+}
+
+h1{
+    color: #1565c0;
+    text-align: center;
+    margin-top: 50px;
+}
+
+p{
+    text-align: center;
+    font-size: 18px;
+}
+
+
+ul {
+    display: table;
+    margin: 0 auto;
+}
+
+img {
+    display: block !important;
+    margin: 20px auto !important;
+    width: 200px !important;
+    border: 5px solid red !important;
+}
+
+form {
+    text-align: center;
+    margin-top: 20px;
+}
+
+a {
+    color: black;
+    text-decoration: none;
+}
+
+.message {
+    text-align: center;
+    font-weight: bold;
+    padding: 10px;
+    margin: 15px auto;
+    width: fit-content;
+    border-radius: 8px;
+}
+
+.message.success {
+    color: #155724;
+    background-color: #d4edda;
+}
+
+.message.warning {
+    color: #856404;
+    background-color: #fff3cd;
+}
+
+.message.error {
+    color: #721c24;
+    background-color: #f8d7da;
+}
+
+.team-card {
+    width: 300px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.team-card img {
+    width: 150px;
+    margin: 10px auto;
+}
+
+.team-card button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: #1565c0;
+    color: white;
+    cursor: pointer;
+}
+
+.team-card button:hover {
+    background-color: #0d47a1;
+}
